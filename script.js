@@ -14,7 +14,9 @@
       })
   })
 
-  cw1.addEventListener("click", function() {
+  cw1.addEventListener("click", async function() {
+    answer.textContent = "Loading..."
+    await new Promise(resolve => setTimeout(resolve, 1000));
     fetch('https://jsonplaceholder.typicode.com/posts')
       .then(response => response.json())
       .then(array => {
