@@ -46,7 +46,27 @@
   })
 
   cw3.addEventListener("click", function() {
-    //TODO
-  })
+    answer.textContent = "Processing...";
+
+    fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        title: 'Nowy post',
+        body: 'To jest treść posta',
+        userId: 1
+      })
+    })
+      .then(response => response.json())
+      .then(data => {
+        console.log(data.id)
+        answer.innerHTML = `<p>Dodano nowy post o ID = ${data.id}</p>`;
+      })
+      .catch(error => {
+        answer.innerHTML = `<p>Error: ${error.message}</p>`;
+      });
+  });
 
 })();
