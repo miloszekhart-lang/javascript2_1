@@ -17,16 +17,13 @@
   cw1.addEventListener("click", async function() {
     answer.textContent = "Loading..."
     await new Promise(resolve => setTimeout(resolve, 1000));
-    fetch('https://jsonplaceholder.typicode.com/posts')
+    fetch('https://jsonplaceholder.typicode.com/posts/1')
       .then(response => response.json())
-      .then(array => {
-        console.log(array)
-        const listItems = array.map(post => `
-          <li>
-            <strong> ${post.title}</strong><br>
-            <p> ${post.body}</p>
-          </li>
-        `).join('');
+      .then(data => {
+        console.log(data)
+        const title = data.title;
+        const body = data.body;
+        const listItems = `<li><strong>${title}</strong><p>${body}</p></li>`;
         answer.innerHTML = `<ul>${listItems}</ul>`;
       })
   })
